@@ -1,0 +1,14 @@
+{
+  "itemGroup.porrocraft.main": "PorroCraft | Archive",
+  "item.porrocraft.field_notes": "Field Notes",
+  "item.porrocraft.cannabis_dossier": "Archive File: Cannabis",
+  "item.porrocraft.cocaine_dossier": "Archive File: Cocaine",
+  "item.porrocraft.methamphetamine_dossier": "Archive File: Methamphetamine",
+  "item.porrocraft.heroin_dossier": "Archive File: Heroin",
+  "item.porrocraft.mdma_dossier": "Archive File: MDMA",
+  "item.porrocraft.lsd_dossier": "Archive File: LSD",
+  "item.porrocraft.ketamine_dossier": "Archive File: Ketamine",
+  "item.porrocraft.amphetamine_dossier": "Archive File: Amphetamine",
+  "item.porrocraft.opioids_dossier": "Archive File: Opioids",
+  "item.porrocraft.benzodiazepines_dossier": "Archive File: Benzodiazepines"
+}
