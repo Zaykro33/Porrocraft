@@ -1,14 +1,13 @@
 {
-  "itemGroup.porrocraft.main": "PorroCraft | Archivo",
+  "itemGroup.porrocraft.main": "PorroCraft | Neblina",
   "item.porrocraft.field_notes": "Notas de campo",
-  "item.porrocraft.cannabis_dossier": "Ficha de archivo: Cannabis",
-  "item.porrocraft.cocaine_dossier": "Ficha de archivo: Cocaína",
-  "item.porrocraft.methamphetamine_dossier": "Ficha de archivo: Metanfetamina",
-  "item.porrocraft.heroin_dossier": "Ficha de archivo: Heroína",
-  "item.porrocraft.mdma_dossier": "Ficha de archivo: MDMA",
-  "item.porrocraft.lsd_dossier": "Ficha de archivo: LSD",
-  "item.porrocraft.ketamine_dossier": "Ficha de archivo: Ketamina",
-  "item.porrocraft.amphetamine_dossier": "Ficha de archivo: Anfetamina",
-  "item.porrocraft.opioids_dossier": "Ficha de archivo: Opioides",
-  "item.porrocraft.benzodiazepines_dossier": "Ficha de archivo: Benzodiacepinas"
+  "item.porrocraft.neblina_seeds": "Semillas de Neblina",
+  "item.porrocraft.neblina_harvest": "Cosecha de Neblina",
+  "item.porrocraft.neblina_coin": "Moneda PorroCraft",
+  "item.porrocraft.neblina_cigarette": "Cigarrillo de Neblina",
+  "block.porrocraft.neblina_pot": "Maceta de Neblina",
+  "block.porrocraft.uv_lamp": "Lámpara UV",
+  "block.porrocraft.laptop": "Portátil",
+  "block.porrocraft.processing_table": "Mesa de elaboración",
+  "block.porrocraft.mixing_table": "Mesa de mezclas"
 }
