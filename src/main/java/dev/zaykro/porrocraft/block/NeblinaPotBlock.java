@@ -5,13 +5,14 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.world.ServerWorld;
 import net.minecraft.state.StateManager;
 import net.minecraft.state.property.BooleanProperty;
 import net.minecraft.state.property.IntProperty;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.random.Random;
 import net.minecraft.world.World;
 
 public class NeblinaPotBlock extends Block {
@@ -29,9 +30,8 @@ public class NeblinaPotBlock extends Block {
     }
 
     @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player,
-                                 Hand hand, BlockHitResult hit) {
-        ItemStack held = player.getStackInHand(hand);
+    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        ItemStack held = player.getMainHandStack();
         if (!state.get(PLANTED) && held.isOf(PorroCraft.NEBLINA_SEEDS)) {
             if (!world.isClient) {
                 world.setBlockState(pos, state.with(PLANTED, true).with(AGE, 0));
@@ -52,7 +52,7 @@ public class NeblinaPotBlock extends Block {
     }
 
     @Override
-    protected void randomTick(BlockState state, World world, BlockPos pos, net.minecraft.util.math.random.Random random) {
+    protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
         if (state.get(PLANTED) && state.get(AGE) < 3 && world.getBlockState(pos.up()).isOf(PorroCraft.UV_LAMP)) {
             world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1));
         }
