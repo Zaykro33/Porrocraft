@@ -33,6 +33,6 @@ public class NeblinaCigaretteItem extends Item {
                 world.addParticle(ParticleTypes.END_ROD, x, y, z, 0.0, 0.025, 0.0);
             }
         }
-        return TypedActionResult.success(stack, world.isClient());
+        return TypedActionResult.success(stack, world.isClient;
     }
 }
