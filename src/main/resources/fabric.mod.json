@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "porrocraft",
+  "version": "${version}",
+  "name": "PorroCraft",
+  "description": "A fictional, lore-focused underground-world mod for Minecraft.",
+  "authors": [
+    "Zaykro33"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.zaykro.porrocraft.PorroCraft"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
