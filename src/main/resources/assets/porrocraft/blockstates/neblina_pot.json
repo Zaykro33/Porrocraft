@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "planted=false,age=0": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=false,age=1": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=false,age=2": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=false,age=3": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=true,age=0": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=true,age=1": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=true,age=2": {
+      "model": "porrocraft:block/neblina_pot"
+    },
+    "planted=true,age=3": {
+      "model": "porrocraft:block/neblina_pot"
+    }
+  }
+}
