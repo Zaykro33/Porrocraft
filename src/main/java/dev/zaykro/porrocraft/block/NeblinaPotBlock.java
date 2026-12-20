@@ -36,7 +36,7 @@ public class NeblinaPotBlock extends Block {
             if (!world.isClient) {
                 world.setBlockState(pos, state.with(PLANTED, true).with(AGE, 0));
                 if (!player.getAbilities().creativeMode) held.decrement(1);
-                player.sendMessage(net.minecraft.text.Text.literal("Has plantado Neblina. Coloca una lámpara UV encima para que crezca."), true);
+                player.sendMessage(net.minecraft.text.Text.literal("Neblina plantada. Coloca la lámpara UV en un bloque contiguo para acelerar su crecimiento."), true);
             }
             return ActionResult.success(world.isClient);
         }
@@ -44,16 +44,23 @@ public class NeblinaPotBlock extends Block {
             if (!world.isClient) {
                 player.giveItemStack(new ItemStack(PorroCraft.NEBLINA_HARVEST, 2));
                 world.setBlockState(pos, state.with(PLANTED, false).with(AGE, 0));
-                player.sendMessage(net.minecraft.text.Text.literal("Cosecha de Neblina recogida."), true);
+                player.sendMessage(net.minecraft.text.Text.literal("Has recogido la cosecha de Neblina."), true);
             }
             return ActionResult.success(world.isClient);
         }
         return ActionResult.PASS;
     }
 
+    private boolean hasNearbyLamp(World world, BlockPos pos) {
+        return world.getBlockState(pos.north()).isOf(PorroCraft.UV_LAMP)
+            || world.getBlockState(pos.south()).isOf(PorroCraft.UV_LAMP)
+            || world.getBlockState(pos.east()).isOf(PorroCraft.UV_LAMP)
+            || world.getBlockState(pos.west()).isOf(PorroCraft.UV_LAMP);
+    }
+
     @Override
     protected void randomTick(BlockState state, ServerWorld world, BlockPos pos, Random random) {
-        if (state.get(PLANTED) && state.get(AGE) < 3 && world.getBlockState(pos.up()).isOf(PorroCraft.UV_LAMP)) {
+        if (state.get(PLANTED) && state.get(AGE) < 3 && hasNearbyLamp(world, pos)) {
             world.setBlockState(pos, state.with(AGE, state.get(AGE) + 1));
         }
     }
