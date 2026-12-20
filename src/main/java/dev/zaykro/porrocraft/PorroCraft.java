@@ -3,13 +3,13 @@ package dev.zaykro.porrocraft;
 import dev.zaykro.porrocraft.block.NeblinaLaptopBlock;
 import dev.zaykro.porrocraft.block.NeblinaPotBlock;
 import dev.zaykro.porrocraft.block.NeblinaProcessingTableBlock;
+import dev.zaykro.porrocraft.item.NeblinaCigaretteItem;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
-import net.minecraft.component.type.FoodComponent;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.ItemStack;
@@ -17,8 +17,6 @@ import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
-import net.minecraft.entity.effect.StatusEffectInstance;
-import net.minecraft.entity.effect.StatusEffects;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,11 +41,7 @@ public class PorroCraft implements ModInitializer {
     public static final Item NEBLINA_SEEDS = registerItem("neblina_seeds", new Item(new Item.Settings()));
     public static final Item NEBLINA_HARVEST = registerItem("neblina_harvest", new Item(new Item.Settings()));
     public static final Item NEBLINA_COIN = registerItem("neblina_coin", new Item(new Item.Settings()));
-    public static final Item NEBLINA_CIGARETTE = registerItem("neblina_cigarette",
-        new Item(new Item.Settings().food(new FoodComponent.Builder()
-            .alwaysEdible()
-            .statusEffect(new StatusEffectInstance(StatusEffects.NAUSEA, 20 * 25, 2), 1.0f)
-            .build())));
+    public static final Item NEBLINA_CIGARETTE = registerItem("neblina_cigarette", new NeblinaCigaretteItem(new Item.Settings().maxCount(16)));
 
     public static final Block NEBLINA_POT = registerBlock("neblina_pot", new NeblinaPotBlock(
         AbstractBlock.Settings.create().strength(1.5f).ticksRandomly()));
