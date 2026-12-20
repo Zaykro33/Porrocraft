@@ -1,10 +1,10 @@
 package dev.zaykro.porrocraft.block;
 
-import dev.zaykro.porrocraft.PorroCraft;
+import dev.zaykro.porrocraft.screen.NeblinaShopScreenHandler;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.screen.SimpleNamedScreenHandlerFactory;
 import net.minecraft.text.Text;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.hit.BlockHitResult;
@@ -16,17 +16,12 @@ public class NeblinaLaptopBlock extends Block {
 
     @Override
     protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (world.isClient) return ActionResult.SUCCESS;
-        ItemStack held = player.getMainHandStack();
-        player.sendMessage(Text.literal("§bPORROCRAFT STORE §7| Semillas de Neblina: §e5 monedas"), false);
-        player.sendMessage(Text.literal("§7Pedidos: no tienes pedidos activos."), false);
-        if (held.isOf(PorroCraft.NEBLINA_COIN) && held.getCount() >= 5) {
-            held.decrement(5);
-            player.giveItemStack(new ItemStack(PorroCraft.NEBLINA_SEEDS));
-            player.sendMessage(Text.literal("§aCompra realizada: 1 paquete de semillas de Neblina."), false);
-        } else {
-            player.sendMessage(Text.literal("§7Para comprar, sostén al menos 5 monedas de PorroCraft en la mano."), false);
+        if (!world.isClient) {
+            player.openHandledScreen(new SimpleNamedScreenHandlerFactory(
+                (syncId, inventory, user) -> new NeblinaShopScreenHandler(syncId, inventory),
+                Text.literal("PorroCraft Store")
+            ));
         }
-        return ActionResult.SUCCESS;
+        return ActionResult.success(world.isClient);
     }
 }
