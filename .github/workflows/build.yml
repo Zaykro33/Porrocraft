@@ -1,0 +1,32 @@
+name: Build PorroCraft
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Validate Gradle wrapper
+        run: |
+          if [ ! -f gradlew ]; then
+            gradle wrapper --gradle-version 8.10.2
+          fi
+          chmod +x gradlew
+      - name: Build mod
+        run: ./gradlew --no-daemon build
+      - name: Upload mod JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PorroCraft-Fabric-1.21.1
+          path: build/libs/PorroCraft-*.jar
+          if-no-files-found: error
